@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bocetos para celular</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root {
+  --tinta: #10303c;      /* texto */
+  --barbicida: #0a6680;  /* acción: el azul del frasco donde se desinfectan las peinillas */
+  --frasco: #d3e9ee;     /* selección */
+  --talco: #eef3f4;      /* fondo */
+  --acero: #4d626b;      /* texto secundario */
+  --navaja: #b92a42;     /* alertas y poste */
+  --linea: #c9d5d9;
+  --cifras: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #dbe4e7; color: var(--tinta); font: 400 16px/1.4 "Sofia Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+h1, h2, h3, p, ul, ol, figure, fieldset, legend { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+fieldset { min-width: 0; }
+.intro { max-width: 44rem; padding: 40px 24px 8px; }
+.intro h1 { font: 800 52px/.95 var(--cifras); }
+.intro p { margin-top: 12px; }
+.muestras { display: grid; grid-template-columns: repeat(auto-fill, 360px); gap: 48px 40px; padding: 32px 24px 64px; justify-content: start; }
+figcaption { margin-bottom: 12px; min-height: 92px; }
+figcaption h2 { font-size: 20px; line-height: 1.2; }
+figcaption p { color: var(--acero); font-size: 15px; margin-top: 4px; }
+
+/* Pantalla */
+.pantalla { width: 360px; height: 740px; background: var(--talco); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+.barra { padding: 20px 16px 12px; display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+.barra h3 { font: 800 34px/.95 var(--cifras); }
+.barra p { color: var(--acero); font-size: 15px; }
+.cuerpo { flex: 1; min-height: 0; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 16px; }
+.nav { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-top: 1px solid var(--linea); }
+.nav a { padding: 16px 0 18px; text-align: center; color: var(--acero); text-decoration: none; font-weight: 600; font-size: 15px; }
+.nav a[aria-current] { color: var(--barbicida); box-shadow: inset 0 3px var(--barbicida); }
+
+/* Controles */
+.boton { display: block; width: 100%; min-height: 52px; border: 0; border-radius: 10px; background: var(--barbicida); color: #fff; font-family: inherit; font-weight: 700; font-size: 18px; line-height: 1.1; }
+.boton.suave { background: transparent; color: var(--barbicida); box-shadow: inset 0 0 0 1.5px var(--barbicida); }
+.boton.corto { width: auto; min-height: 44px; padding: 0 16px; font-size: 16px; }
+.abajo { margin-top: auto; }
+label, legend, .rotulo { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.campo { width: 100%; min-height: 48px; border: 1.5px solid #7d9099; border-radius: 8px; background: #fff; padding: 0 12px; font: inherit; color: inherit; font-size: 17px; }
+.enlace { color: var(--barbicida); font-weight: 600; }
+.opciones { display: flex; gap: 8px; }
+.opcion { flex: 1; min-height: 44px; padding: 8px 6px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--linea); text-align: center; font-weight: 600; font-size: 16px; display: grid; place-content: center; }
+.opcion.elegida { background: var(--frasco); box-shadow: inset 0 0 0 2px var(--barbicida); }
+.opcion small { font-weight: 400; color: var(--acero); font-size: 14px; }
+
+/* Lista de filas */
+.lista { background: #fff; border-radius: 10px; }
+.lista li, .lista > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; min-height: 56px; }
+.lista li + li, .lista > div + div { border-top: 1px solid var(--linea); }
+.lista small { display: block; color: var(--acero); font-size: 14px; }
+.lista b { font-weight: 600; }
+.valor { font-weight: 600; white-space: nowrap; }
+
+/* Agenda: 2 px por minuto desde las 9:00 */
+.dia { position: relative; height: 526px; margin: 8px 0 0; flex: none; }
+.hora { position: absolute; left: 0; top: calc(var(--m) * 2px); font: 700 20px/1 var(--cifras); color: var(--acero); transform: translateY(-3px); }
+.cita { position: absolute; left: 44px; right: 0; top: calc(var(--m) * 2px); height: calc(var(--d) * 2px - 3px); background: #fff; border-radius: 6px; padding: 8px 12px; overflow: hidden; line-height: 1.25; }
+.cita b { font-weight: 600; font-size: 17px; }
+.cita span { display: block; color: var(--acero); font-size: 14px; }
+.cita.pasada { background: transparent; box-shadow: inset 0 0 0 1px var(--linea); }
+.cita.libre { background: transparent; border: 1.5px dashed #7d9099; color: var(--barbicida); font-weight: 600; display: flex; align-items: center; }
+.cita.bloqueo { background: #d5dfe2; }
+/* El poste marca una sola cosa: lo que ocurre en la silla ahora. */
+.poste { padding-left: 26px; }
+.poste::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 14px; background: repeating-linear-gradient(135deg, var(--navaja) 0 7px, #fff 7px 14px, var(--barbicida) 14px 21px, #fff 21px 28px); }
+
+.sigue { position: relative; background: #fff; border-radius: 10px; padding: 16px 16px 16px 32px; overflow: hidden; }
+.sigue strong { display: block; font: 800 46px/.95 var(--cifras); margin: 2px 0 6px; }
+.puesto { font: 800 30px/1 var(--cifras); width: 24px; }
+.crece { flex: 1; }
+.total { display: flex; justify-content: space-between; align-items: baseline; }
+.total strong { font: 800 52px/1 var(--cifras); }
+.aviso { background: #fff; border-left: 4px solid var(--navaja); padding: 12px 14px; }
+.aviso b { color: var(--navaja); }
+.horas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.acepta { display: flex; gap: 10px; font-weight: 400; font-size: 15px; margin-bottom: 0; }
+.acepta input { width: 22px; height: 22px; flex: none; accent-color: var(--barbicida); margin: 0; }
+</style>
+</head>
+<body>
+<header class="intro">
+  <h1>Bocetos para celular</h1>
+  <p>Ocho pantallas de la versión 1, con datos inventados. Sirven para acordar qué se ve y en qué orden antes de programar cada módulo. Los botones no funcionan.</p>
+  <p>Las franjas del poste de barbería se usan para una sola cosa: señalar a quien está en la silla o a quien sigue.</p>
+</header>
+
+<main class="muestras">
+
+<figure>
+  <figcaption><h2>Ingresar</h2><p>Etapa 1. Todos los roles. El equipo crea la barbería e invita al dueño por correo, por eso aquí no aparece "Registrar mi barbería".</p></figcaption>
+  <div class="pantalla">
+    <div class="barra" style="padding-top:88px"><h3 style="font-size:52px">Entra a tu barbería</h3></div>
+    <div class="cuerpo">
+      <div><label for="correo">Correo</label><input class="campo" id="correo" value="camila@lanovena.co"></div>
+      <div><label for="clave">Contraseña</label><input class="campo" id="clave" type="password" value="ejemplo123"></div>
+      <button class="boton">Ingresar</button>
+      <p><a class="enlace" href="#">Olvidé mi contraseña</a></p>
+    </div>
+  </div>
+</figure>
+
+<figure>
+  <figcaption><h2>Servicios</h2><p>Etapa 1. Dueño. Cambiar un precio no altera las citas ya creadas.</p></figcaption>
+  <div class="pantalla">
+    <div class="barra"><div><p>Configuración</p><h3>Servicios</h3></div><button class="boton suave corto">Agregar</button></div>
+    <div class="cuerpo">
+      <ul class="lista">
+        <li><div><b>Corte</b><small>30 min</small></div><span class="valor">$ 25.000</span></li>
+        <li><div><b>Corte y barba</b><small>45 min</small></div><span class="valor">$ 38.000</span></li>
+        <li><div><b>Barba</b><small>20 min</small></div><span class="valor">$ 18.000</span></li>
+        <li><div><b>Cejas</b><small>10 min</small></div><span class="valor">$ 8.000</span></li>
+        <li><div><b>Corte infantil</b><small>30 min</small></div><span class="valor">$ 20.000</span></li>
+      </ul>
+      <p><a class="enlace" href="#">Ver 2 servicios desactivados</a></p>
+    </div>
+    <nav class="nav"><a href="#">Agenda</a><a href="#">Fila</a><a href="#">Caja</a><a href="#" aria-current="page">Más</a></nav>
+  </div>
+</figure>
+
+<figure>
+  <figcaption><h2>Agenda del día</h2><p>Etapa 2. Dueño y recepción cambian de barbero arriba; un barbero solo ve la suya. Los espacios libres se tocan para agendar.</p></figcaption>
+  <div class="pantalla">
+    <div class="barra" style="padding-bottom:10px"><div><p>Hoy</p><h3>Martes 12 de enero</h3></div></div>
+    <div class="cuerpo" style="gap:8px;overflow:hidden;padding-bottom:0">
+      <div class="opciones"><span class="opcion elegida">Andrés</span><span class="opcion">Yeison</span><span class="opcion">Camila</span></div>
+      <div class="dia">
+        <span class="hora" style="--m:0">9:00</span><span class="hora" style="--m:60">10:00</span><span class="hora" style="--m:120">11:00</span><span class="hora" style="--m:180">12:00</span>
+        <div class="cita pasada" style="--m:0;--d:30"><b>Julián Rojas</b><span>Corte. Atendida</span></div>
+        <div class="cita pasada" style="--m:30;--d:45"><b>Óscar Vélez</b><span>Corte y barba. No asistió</span></div>
+        <div class="cita poste" style="--m:90;--d:45"><b>Mateo Gil</b><span>Corte y barba, 10:30 a 11:15</span><span>En la silla</span></div>
+        <div class="cita libre" style="--m:135;--d:30">Libre 30 min. Agendar</div>
+        <div class="cita" style="--m:165;--d:30"><b>Sara Montoya</b><span>Corte, 11:45. Confirmada</span></div>
+        <div class="cita bloqueo" style="--m:195;--d:60"><b>Almuerzo</b><span>12:15 a 1:15</span></div>
+      </div>
+    </div>
+    <nav class="nav"><a href="#" aria-current="page">Agenda</a><a href="#">Fila</a><a href="#">Caja</a><a href="#">Más</a></nav>
+  </div>
+</figure>
+
+<figure>
+  <figcaption><h2>Nueva cita</h2><p>Etapa 2. Recepción, dueño y barbero. Solo ofrece horas en las que el servicio cabe completo.</p></figcaption>
+  <div class="pantalla">
+    <div class="barra"><h3>Nueva cita</h3><a class="enlace" href="#">Volver</a></div>
+    <div class="cuerpo">
+      <div><label for="cliente">Cliente</label><input class="campo" id="cliente" value="Daniela Ríos, 300 555 0142"></div>
+      <div><label for="servicio">Servicio</label><select class="campo" id="servicio"><option>Corte, 30 min, $ 25.000</option></select></div>
+      <fieldset><legend>Barbero</legend><div class="opciones"><span class="opcion elegida">Andrés</span><span class="opcion">Yeison</span><span class="opcion">Camila</span></div></fieldset>
+      <div><label for="dia">Día</label><select class="campo" id="dia"><option>Hoy, martes 12 de enero</option></select></div>
+      <fieldset><legend>Hora</legend><div class="horas"><span class="opcion elegida">11:15</span><span class="opcion">1:15</span><span class="opcion">1:45</span><span class="opcion">2:30</span><span class="opcion">3:00</span><span class="opcion">4:15</span><span class="opcion">4:45</span><span class="opcion">5:30</span></div></fieldset>
+      <button class="boton abajo">Agendar a las 11:15 a. m.</button>
+    </div>
+  </div>
+</figure>
+
+<figure>
+  <figcaption><h2>Fila</h2><p>Etapa 2. Para quien llega sin cita. Falta decidir qué pasa si la persona no aparece cuando la llaman (P-23 y P-28).</p></figcaption>
+  <div class="pantalla">
+    <div class="barra"><div><p>3 personas esperan</p><h3>Fila</h3></div><button class="boton suave corto">Agregar</button></div>
+    <div class="cuerpo">
+      <div class="sigue poste">
+        <p>Sigue</p>
+        <strong>Kevin Mora</strong>
+        <p>Corte con cualquier barbero</p>
+        <p style="margin-bottom:14px">Llegó a las 10:32, espera hace 18 min</p>
+        <button class="boton">Pasar a la silla</button>
+      </div>
+      <ol class="lista" start="2">
+        <li><span class="puesto">2</span><div class="crece"><b>Laura Pineda</b><small>Cejas con Camila</small></div><span class="valor">9 min</span></li>
+        <li><span class="puesto">3</span><div class="crece"><b>Hernán Cano</b><small>Barba con cualquier barbero</small></div><span class="valor">4 min</span></li>
+      </ol>
+    </div>
+    <nav class="nav"><a href="#">Agenda</a><a href="#" aria-current="page">Fila</a><a href="#">Caja</a><a href="#">Más</a></nav>
+  </div>
+</figure>
+
+<figure>
+  <figcaption><h2>Cobrar</h2><p>Etapa 3. Recepción y dueño. Permite sumar servicios y dividir el pago en varios medios.</p></figcaption>
+  <div class="pantalla">
+    <div class="barra"><div><p>Mateo Gil</p><h3>Cobrar</h3></div><a class="enlace" href="#">Volver</a></div>
+    <div class="cuerpo">
+      <ul class="lista">
+        <li><div><b>Corte y barba</b><small>Andrés</small></div><span class="valor">$ 38.000</span></li>
+        <li><div><b>Cejas</b><small>Camila</small></div><span class="valor">$ 8.000</span></li>
+        <li><a class="enlace" href="#">Agregar servicio</a></li>
+      </ul>
+      <div class="total"><span>Total</span><strong>$ 46.000</strong></div>
+      <div>
+        <p class="rotulo">Cómo paga</p>
+        <ul class="lista">
+          <li><b>Efectivo</b><span class="valor">$ 26.000</span></li>
+          <li><b>Nequi</b><span class="valor">$ 20.000</span></li>
+          <li><a class="enlace" href="#">Agregar medio de pago</a></li>
+        </ul>
+      </div>
+      <button class="boton abajo">Cobrar $ 46.000</button>
+    </div>
+  </div>
+</figure>
+
+<figure>
+  <figcaption><h2>Cerrar caja</h2><p>Etapa 3. Recepción y dueño. Al cerrar, el turno queda congelado y los errores se corrigen en el siguiente.</p></figcaption>
+  <div class="pantalla">
+    <div class="barra"><div><p>Abierta hoy a las 8:50 a. m.</p><h3>Cerrar caja</h3></div></div>
+    <div class="cuerpo">
+      <div class="lista">
+        <div><span>Base inicial</span><span class="valor">$ 50.000</span></div>
+        <div><span>Entradas en efectivo</span><span class="valor">$ 186.000</span></div>
+        <div><span>Gastos en efectivo</span><span class="valor">− $ 22.000</span></div>
+        <div><b>Debe haber en el cajón</b><span class="valor">$ 214.000</span></div>
+      </div>
+      <div><label for="contado">Efectivo contado</label><input class="campo" id="contado" inputmode="numeric" value="$ 210.000"></div>
+      <p class="aviso"><b>Faltan $ 4.000.</b> Cuenta otra vez o escribe qué pasó.</p>
+      <div><label for="nota">Observación</label><input class="campo" id="nota" value="Se dio mal un cambio"></div>
+      <button class="boton abajo">Cerrar caja</button>
+    </div>
+    <nav class="nav"><a href="#">Agenda</a><a href="#">Fila</a><a href="#" aria-current="page">Caja</a><a href="#">Más</a></nav>
+  </div>
+</figure>
+
+<figure>
+  <figcaption><h2>Reserva web</h2><p>Etapa 4. Cliente. Nunca muestra quién ocupa las otras horas. La casilla de datos empieza sin marcar.</p></figcaption>
+  <div class="pantalla">
+    <div class="barra"><div><p>Laureles, Medellín</p><h3>Barbería La Novena</h3></div></div>
+    <div class="cuerpo">
+      <div class="lista"><div><div><b>Corte</b><small>30 min</small></div><span class="valor">$ 25.000</span><a class="enlace" href="#">Cambiar</a></div></div>
+      <fieldset><legend>Con quién</legend><div class="opciones"><span class="opcion elegida">Cualquiera</span><span class="opcion">Andrés</span><span class="opcion">Yeison</span></div></fieldset>
+      <fieldset><legend>Qué día</legend><div class="opciones"><span class="opcion"><small>mar</small>12</span><span class="opcion elegida"><small>mié</small>13</span><span class="opcion"><small>jue</small>14</span><span class="opcion"><small>vie</small>15</span><span class="opcion"><small>sáb</small>16</span></div></fieldset>
+      <fieldset><legend>A qué hora, en la tarde</legend><div class="horas"><span class="opcion">1:15</span><span class="opcion">2:00</span><span class="opcion">2:30</span><span class="opcion elegida">3:30</span><span class="opcion">4:00</span><span class="opcion">4:45</span><span class="opcion">5:15</span><span class="opcion">6:00</span></div></fieldset>
+      <label class="acepta abajo"><input type="checkbox" checked><span>Autorizo el uso de mis datos para gestionar mis citas. <a class="enlace" href="#">Aviso de privacidad</a></span></label>
+      <button class="boton">Reservar mié 13, 3:30 p. m.</button>
+    </div>
+  </div>
+</figure>
+
+</main>
+</body>
+</html>

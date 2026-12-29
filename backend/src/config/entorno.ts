@@ -1,9 +1,18 @@
 import { z } from 'zod';
 
-const esquema = z.object({
-  DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
-  PORT: z.coerce.number().int().positive().default(3001),
-});
+const esquema = z
+  .object({
+    DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+    PORT: z.coerce.number().int().positive().default(3001),
+    APP_URL: z.url({ protocol: /^https?$/ }),
+    SMTP_URL: z.url({ protocol: /^smtps?$/ }),
+    CORREO_REMITENTE: z.string().min(1),
+    PROXIES_CONFIABLES: z.string().min(1).default('loopback'),
+    NODE_ENV: z.string().optional(),
+  })
+  .refine((v) => v.NODE_ENV !== 'production' || v.APP_URL.startsWith('https:'), {
+    path: ['APP_URL'],
+  });
 
 export type Entorno = z.infer<typeof esquema>;
 

@@ -27,3 +27,29 @@ export async function migrar(urlDueno: string, urlApp: string): Promise<string[]
     await cliente.end();
   }
 }
+
+// Bases que las pruebas borran y recrean. Nunca debe estar aquí una base con datos reales.
+const DESECHABLES = ['barberia_pruebas', 'barberia_e2e'] as const;
+export type BaseDesechable = (typeof DESECHABLES)[number];
+
+/** Las direcciones de siempre, pero apuntando a una base desechable. */
+export function urlsDe(base: BaseDesechable) {
+  const cambiar = (variable: string) => {
+    const url = new URL(exigir(variable));
+    url.pathname = `/${base}`;
+    return url.href;
+  };
+  return { dueno: cambiar('DATABASE_URL_MIGRACIONES'), app: cambiar('DATABASE_URL') };
+}
+
+export async function recrearBase(base: BaseDesechable) {
+  if (!DESECHABLES.includes(base)) throw new Error(`${String(base)} no es una base de pruebas`);
+  const cliente = new pg.Client({ connectionString: exigir('DATABASE_URL_MIGRACIONES') });
+  await cliente.connect();
+  await cliente.query(`DROP DATABASE IF EXISTS ${base} WITH (FORCE)`);
+  await cliente.query(`CREATE DATABASE ${base}`);
+  await cliente.end();
+  const urls = urlsDe(base);
+  await migrar(urls.dueno, urls.app);
+  return urls;
+}

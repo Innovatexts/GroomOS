@@ -1,0 +1,11 @@
+{
+  "folders": [
+    { "name": "raíz", "path": "." },
+    { "name": "frontend", "path": "frontend" },
+    { "name": "backend", "path": "backend" },
+    { "name": "shared", "path": "shared" }
+  ],
+  "settings": {
+    "files.exclude": { "frontend": true, "backend": true, "shared": true }
+  }
+}

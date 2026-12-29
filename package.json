@@ -1,0 +1,7 @@
+{
+  "name": "barberia-app",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": ["frontend", "backend", "shared"],
+  "engines": { "node": ">=24" }
+}

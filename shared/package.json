@@ -1,5 +1,11 @@
 {
   "name": "@barberia/shared",
   "version": "0.0.0",
-  "private": true
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "tipos": "tsc",
+    "test": "vitest run"
+  }
 }

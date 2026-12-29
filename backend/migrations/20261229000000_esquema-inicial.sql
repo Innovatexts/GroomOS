@@ -1,5 +1,5 @@
--- PROPUESTA de esquema, Etapa 0. Pendiente de aprobación: todavía no es una migración.
--- PostgreSQL 17 o superior. Dinero en pesos enteros (COP). Fechas en timestamptz (UTC en la base).
+-- Esquema inicial. Dinero en pesos enteros (COP). Fechas en timestamptz (UTC en la base).
+-- Una migración aplicada no se edita: los cambios van en un archivo nuevo.
 
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 
@@ -19,7 +19,7 @@ BEGIN
     CREATE ROLE app_barberia NOLOGIN;
   END IF;
   IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'app_login') THEN
-    CREATE ROLE app_login LOGIN NOINHERIT; -- la contraseña se asigna por entorno
+    CREATE ROLE app_login LOGIN NOINHERIT; -- la contraseña la asigna scripts/migrar.ts
   END IF;
 END $$;
 GRANT app_auth, app_barberia TO app_login;

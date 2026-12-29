@@ -1,5 +1,27 @@
 {
   "name": "@barberia/backend",
   "version": "0.0.0",
-  "private": true
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../.env --watch src/servidor.ts",
+    "start": "node --env-file-if-exists=../.env src/servidor.ts",
+    "db:migrar": "node --env-file-if-exists=../.env scripts/migrar.ts",
+    "db:tipos": "node --env-file-if-exists=../.env scripts/generar-tipos.ts",
+    "tipos": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@barberia/shared": "0.0.0",
+    "@fastify/helmet": "13.2.1",
+    "fastify": "5.12.10",
+    "kysely": "0.29.10",
+    "node-pg-migrate": "9.0.1",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "kysely-codegen": "0.20.0"
+  }
 }

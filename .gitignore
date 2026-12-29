@@ -8,3 +8,7 @@ playwright-report/
 .env
 .env.*
 !.env.example
+*.tsbuildinfo
+next-env.d.ts
+# Lo genera "next dev"
+frontend/AGENTS.md

@@ -1,0 +1,8 @@
+.next/
+next-env.d.ts
+package-lock.json
+playwright-report/
+test-results/
+backend/src/shared/db.tipos.ts
+docs/
+*.md

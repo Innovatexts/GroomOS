@@ -1,0 +1,10 @@
+#!/bin/sh
+# Gitflow: main y develop solo cambian por Pull Request.
+while read -r _ _ destino _; do
+  case "$destino" in
+    refs/heads/main | refs/heads/develop)
+      echo "No se sube directo a ${destino#refs/heads/}. Sube tu rama y abre un Pull Request (ver CONTRIBUTING.md)." >&2
+      exit 1
+      ;;
+  esac
+done

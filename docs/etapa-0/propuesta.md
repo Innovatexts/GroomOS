@@ -1,7 +1,7 @@
-# Etapa 0: propuesta para aprobar
+# Etapa 0: diseño aprobado
 
-Estado: **pendiente de aprobación**. No hay código de la aplicación todavía.
-El SQL completo está en [esquema.sql](esquema.sql).
+Estado: **aprobado el 29 de diciembre de 2026**, con P-29 y P-10 resueltas.
+El SQL completo está en la [primera migración](../../backend/migrations/20261229000000_esquema-inicial.sql). Las pantallas, en [bocetos.html](bocetos.html).
 
 ## 1. Tecnologías
 
@@ -111,40 +111,30 @@ barberia-app/
 └── docs/                      una carpeta por etapa
 ```
 
-## 6. Decisiones pendientes
+## 6. Decisiones
 
-No se implementa nada de esto sin confirmación.
+Resueltas:
+
+- **P-29:** la barbería la registra el equipo, con un comando interno.
+- **P-10:** la facturación electrónica queda fuera de la v1. Falta confirmar con un contador si las barberías del piloto están obligadas a facturar.
+
+Pendientes. No se implementa nada de esto sin confirmación:
 
 | Código | Decisión | Efecto en el esquema | Recomendación |
 |---|---|---|---|
-| **P-29** | Quién registra la barbería | Ninguno | Que la registre el equipo, como propone el plan. En la v1 basta un comando interno |
-| **P-10** | Facturación electrónica en la v1 | Tablas nuevas | Dejarla fuera. Confirmar con un contador si las barberías del piloto están obligadas a facturar |
 | P-25 | Permisos con tres o más barberos sin dueño | Podría cambiar roles | Antes de vender a ese tipo de barbería |
 | P-23, P-28 | Plazos, puesto en la fila y canal de aviso | Reglas y tabla de avisos | Antes de la Etapa 2 |
 | P-09, P-30 | Esquema y frecuencia de pago a barberos | Tablas nuevas | Antes de la Etapa 3. `venta_items` ya guarda quién hizo cada servicio |
 | P-18 | Medio de pago de las suscripciones | Tablas nuevas | Antes de vender |
 | Plan Individual | $22.000 al mes para un barbero solo | Columna `plan`, hoy vacía | Antes de vender |
 
-**P-29 y P-10 se necesitan antes de la Etapa 1**, según la guía.
-
 ## 7. Qué se comprobó
 
-El esquema se aplicó en un PostgreSQL 19 temporal (PGlite) con dos barberías de prueba y pasó 35 comprobaciones: aislamiento, solapes, anulaciones, precios copiados, cierre de caja y permisos de borrado.
-
-No se ha probado con varias conexiones a la vez ni en el servidor donde se va a alojar. Al aprobarse, estas comprobaciones pasan a ser pruebas automáticas del proyecto.
+La migración se aplica en PostgreSQL 18 y pasa las pruebas de `backend/tests`: aislamiento entre dos barberías en todas las tablas, solapes, reservas simultáneas de la misma hora, anulaciones, precios copiados y cierre de caja. Se rompieron cuatro reglas a propósito para confirmar que las pruebas lo detectan.
 
 ## 8. Qué falta para cerrar la Etapa 0
 
-Del equipo:
-
-- Texto de RF-001 a RF-030 y RNF-005.
+- Texto de RF-001 a RF-030 y RNF-005, para confirmar que el esquema los cubre.
 - Entrevistas con barberías.
-- Respuesta a P-29 y P-10.
-
-Al aprobar esta propuesta:
-
-1. Repositorio Git con `main` y `develop`.
-2. Esquema como primera migración, con sus pruebas.
-3. PostgreSQL local con Docker, TypeScript y revisión de código configurados.
-4. GitHub Actions corriendo las pruebas en cada Pull Request.
-5. Bocetos de las pantallas principales para celular.
+- Revisión de los bocetos.
+- Repositorio en GitHub, con `main` y `develop` protegidas y las pruebas corriendo en cada Pull Request.

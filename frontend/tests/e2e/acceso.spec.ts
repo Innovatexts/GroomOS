@@ -55,6 +55,8 @@ test('recuperar la contraseña con el enlace del correo', async ({ page, request
   await vaciarBuzon(request, correo);
   await page.goto('/ingresar');
   await page.getByRole('link', { name: 'Olvidé mi contraseña' }).click();
+  // Las dos pantallas tienen un campo "Correo": hay que esperar a la nueva antes de escribir.
+  await expect(page.getByRole('heading', { name: 'Olvidé mi contraseña' })).toBeVisible();
   await page.getByLabel('Correo').fill(correo);
   await revisarPantalla(page);
   await page.getByRole('button', { name: 'Enviarme el enlace' }).click();

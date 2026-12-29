@@ -1,11 +1,8 @@
-import { EstadoServidor } from './estado-servidor';
+import { redirect } from 'next/navigation';
+import { exigirSesion } from '@/lib/sesion';
 
-// Página provisional: comprueba que las piezas se hablan. La Etapa 1 la reemplaza por el ingreso.
-export default function Inicio() {
-  return (
-    <main>
-      <h1>Software para barberías</h1>
-      <EstadoServidor />
-    </main>
-  );
+/** Lleva a cada persona a donde le corresponde. */
+export default async function Inicio() {
+  const { barberia } = await exigirSesion();
+  redirect(barberia ? '/mi-cuenta' : '/elegir-barberia');
 }

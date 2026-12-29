@@ -1,4 +1,4 @@
-# barberia-app
+# GroomOS
 
 Aplicación web para barberías (Colombia: COP, America/Bogota).
 
@@ -13,11 +13,12 @@ Aplicación web para barberías (Colombia: COP, America/Bogota).
 
 Se necesita Node.js 24 y Docker Desktop encendido.
 
-1. Copiar `.env.example` a `.env`.
-2. `npm install`
-3. `npm run db:iniciar`: enciende PostgreSQL.
-4. `npm run db:migrar`: crea las tablas.
-5. `npm run dev`: abre la aplicación en http://localhost:3000.
+1. `git clone https://github.com/Innovatexts/GroomOS.git` y entrar a la carpeta.
+2. Copiar `.env.example` a `.env`.
+3. `npm install`
+4. `npm run db:iniciar`: enciende PostgreSQL.
+5. `npm run db:migrar`: crea las tablas.
+6. `npm run dev`: abre la aplicación en http://localhost:3000.
 
 ## Pruebas
 
@@ -35,8 +36,6 @@ Se necesita Node.js 24 y Docker Desktop encendido.
 
 El servidor consulta datos de negocio solo dentro de `enBarberia(...)`, en `backend/src/shared/db.ts`.
 
-## Git
+## Trabajar en equipo
 
-- Nadie sube directo a `main` ni a `develop`: todo entra por Pull Request, con una aprobación y las pruebas en verde.
-- Ramas: `feature/RF-XXX-descripcion`.
-- Commits: `feat|fix|docs|test|refactor|chore(modulo): descripción (RF-XXX)`.
+Ramas, commits, Pull Requests y versiones: [CONTRIBUTING.md](CONTRIBUTING.md).

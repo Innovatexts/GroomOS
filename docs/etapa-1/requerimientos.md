@@ -1,6 +1,6 @@
 # Etapa 1: requerimientos
 
-Estado: **borrador para corregir y aprobar**.
+Estado: **aprobados el 29 de diciembre de 2026**.
 
 Redactados a partir de la guía y del diseño aprobado de la Etapa 0. Los códigos `E1-XX` son provisionales: la guía cita RF-001 a RF-030, pero no trae su texto, así que no se les asignó un RF para no inventar la correspondencia. Cuando aparezca la lista original, se anota el RF de cada uno.
 

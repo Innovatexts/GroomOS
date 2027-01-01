@@ -1,12 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll } from 'vitest';
 import { crearConexion, type Contexto } from '../src/shared/db.ts';
-import { urlApp, urlDueno } from './urls.ts';
+import { urlsDe } from '../scripts/migraciones.ts';
+
+const urls = urlsDe('barberia_pruebas');
 
 /** Conexión del servidor, con los mismos permisos que en producción. */
-export const db = crearConexion(urlApp());
+export const db = crearConexion(urls.app);
 /** Superusuario: solo para sembrar datos y revisar el catálogo. */
-export const admin = crearConexion(urlDueno());
+export const admin = crearConexion(urls.dueno);
 
 afterAll(async () => {
   await db.destroy();

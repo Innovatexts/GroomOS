@@ -1,6 +1,6 @@
 # Etapa 1: plan
 
-Estado: **pendiente de aprobación**. Cumple los [requerimientos](requerimientos.md).
+Estado: **aprobado el 29 de diciembre de 2026**. Cumple los [requerimientos](requerimientos.md).
 
 ## 1. Orden de trabajo
 
@@ -96,7 +96,8 @@ El menú muestra solo lo que ya existe y lo que el rol permite. Agenda, Fila y C
 - **Cookie de sesión** `httpOnly`, `secure`, `sameSite=lax`, con un código al azar. En la base solo queda su hash.
 - **Peticiones de otros sitios (CSRF):** además de `sameSite`, el servidor rechaza cambios que no vengan del dominio propio.
 - **Enlaces por correo:** el código va después de `#`, así no queda en los registros de los servidores.
-- **Límite de intentos:** 5 por correo y lugar en 15 minutos. Hay otro más amplio por lugar, porque todo el equipo de una barbería comparte internet.
+- **Límite de intentos:** 5 por correo y lugar en 15 minutos. Hay dos más amplios: 50 por lugar en 15 minutos, porque todo el equipo de una barbería comparte internet, y 50 por correo en 1 hora desde cualquier lugar. Quien quede bloqueado puede crear una contraseña nueva por correo.
+- **IP del visitante:** en producción, el proxy que atiende al público debe escribir `X-Forwarded-For`. Sin eso, el límite por lugar cuenta a todos como uno solo. Revisarlo antes del piloto.
 - **Roles leídos en cada petición**, no guardados en la cookie. Por eso quitar un acceso es inmediato.
 - **Último dueño:** se verifica bloqueando el registro, para que dos cambios a la vez no dejen la barbería sin dueño.
 

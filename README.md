@@ -14,18 +14,21 @@ Aplicación web para barberías (Colombia: COP, America/Bogota).
 Se necesita Node.js 24 y Docker Desktop encendido.
 
 1. `git clone https://github.com/Innovatexts/GroomOS.git` y entrar a la carpeta.
-2. Copiar `.env.example` a `.env`.
+2. Copiar `.env.example` a `.env`. Si ya lo tenías, agrega las variables nuevas.
 3. `npm install`
-4. `npm run db:iniciar`: enciende PostgreSQL.
+4. `npm run db:iniciar`: enciende PostgreSQL y el buzón de correo.
 5. `npm run db:migrar`: crea las tablas.
-6. `npm run dev`: abre la aplicación en http://localhost:3000.
+6. `npm run db:ejemplo`: crea barberías y cuentas inventadas, y muestra con qué ingresar.
+7. `npm run dev`: abre la aplicación en http://localhost:3000.
+
+Los correos que envía la aplicación no salen a internet: se leen en http://localhost:8025.
 
 ## Pruebas
 
 | Comando | Qué revisa |
 |---|---|
 | `npm test` | Reglas de la base y del servidor. Usa una base aparte, `barberia_pruebas`, que se recrea cada vez |
-| `npm run test:e2e` | La aplicación en el navegador, en tamaño celular y computador. La primera vez: `npx playwright install chromium` |
+| `npm run test:e2e` | La aplicación en el navegador, en tamaño celular y computador, con su propia base (`barberia_e2e`). La primera vez: `npx playwright install chromium` |
 | `npm run lint`, `npm run tipos`, `npm run formato:revisar` | Calidad del código |
 
 ## Cambiar la base de datos
@@ -35,6 +38,12 @@ Se necesita Node.js 24 y Docker Desktop encendido.
 3. `npm run db:migrar` y `npm run db:tipos`.
 
 El servidor consulta datos de negocio solo dentro de `enBarberia(...)`, en `backend/src/shared/db.ts`.
+
+## Agregar una ruta al servidor
+
+1. Declarar quién puede usarla: `{ config: { acceso: 'servicios.editar' } }`. Sin eso el servidor no arranca. Los permisos y sus roles están en `shared/src/permisos.ts`.
+2. Validar la entrada con `validar(esquema, peticion.body)`. El esquema va en `shared/`.
+3. Agregarla a la tabla de `backend/tests/permisos.test.ts`.
 
 ## Trabajar en equipo
 

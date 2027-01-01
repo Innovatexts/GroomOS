@@ -17,6 +17,7 @@
     "db:iniciar": "docker compose up -d --wait",
     "db:detener": "docker compose down",
     "db:migrar": "npm run db:migrar -w backend",
+    "db:ejemplo": "npm run db:ejemplo -w backend",
     "db:tipos": "npm run db:tipos -w backend --",
     "lint": "eslint .",
     "formato": "prettier --write .",

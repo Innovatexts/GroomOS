@@ -3,8 +3,9 @@ import { randomInt, randomUUID } from 'node:crypto';
 import type { InjectOptions } from 'fastify';
 import { onTestFinished } from 'vitest';
 import { crearApp, type Dependencias } from '../src/app.ts';
+import { crearBarberia } from '../src/modules/barberia/registro.ts';
 import { cifrarContrasena } from '../src/modules/auth/secretos.ts';
-import type { Mensaje } from '../src/shared/correo.ts';
+import type { EnviarCorreo, Mensaje } from '../src/shared/correo.ts';
 import { admin, db } from './datos.ts';
 
 export const APP_URL = 'http://localhost:3000';
@@ -54,6 +55,8 @@ export async function iniciar(cambios: Partial<Dependencias> = {}) {
   return { app, correos, navegador };
 }
 
+export const codigoDelCorreo = ({ texto }: Mensaje) => /#([\w-]+)$/m.exec(texto)![1]!;
+
 /** Persona con una barbería propia por cada lista de roles. */
 export async function sembrarPersona(...rolesPorBarberia: Rol[][]) {
   const id = randomUUID();
@@ -69,6 +72,7 @@ export async function sembrarPersona(...rolesPorBarberia: Rol[][]) {
       .insertInto('barberias')
       .values({ id: barberia_id, slug: barberia_id, nombre: `Barbería ${i + 1}` })
       .execute();
+    await admin.insertInto('sedes').values({ barberia_id, nombre: 'Principal' }).execute();
     for (const rol of roles) {
       await admin
         .insertInto('roles_usuario')
@@ -78,4 +82,21 @@ export async function sembrarPersona(...rolesPorBarberia: Rol[][]) {
     barberias.push(barberia_id);
   }
   return { id, correo, barberias };
+}
+
+/** Barbería registrada por el equipo, con la invitación de su dueño sin aceptar. */
+export async function registrarBarberia(
+  correo = `${randomUUID()}@ejemplo.co`,
+  enviarCorreo?: EnviarCorreo,
+) {
+  const correos: Mensaje[] = [];
+  const slug = randomUUID();
+  const nombre = 'Barbería Nueva';
+  const guardar = (mensaje: Mensaje) => Promise.resolve(void correos.push(mensaje));
+  const id = await crearBarberia(
+    admin,
+    { appUrl: APP_URL, enviarCorreo: enviarCorreo ?? guardar },
+    { nombre, slug, ciudad: 'Medellín', dueno: 'Camila', correo },
+  );
+  return { id, slug, correo, mensaje: correos[0]!, token: codigoDelCorreo(correos[0]!) };
 }

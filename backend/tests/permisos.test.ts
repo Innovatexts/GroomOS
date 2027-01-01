@@ -16,6 +16,10 @@ const RUTAS: Record<string, Acceso> = {
   'POST /contrasena/restablecer': 'publico',
   'PATCH /cuenta': 'sesion',
   'PUT /cuenta/contrasena': 'sesion',
+  'POST /invitaciones/consultar': 'publico',
+  'POST /invitaciones/aceptar': 'publico',
+  'GET /barberia': 'barberia.ver',
+  'PATCH /barberia': 'barberia.editar',
 };
 type Metodo = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 const separar = (ruta: string) => ruta.split(' ') as [Metodo, string];

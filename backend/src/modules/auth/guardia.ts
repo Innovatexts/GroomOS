@@ -1,9 +1,15 @@
 import cookie from '@fastify/cookie';
 import { puede, type Permiso } from '@barberia/shared';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import type { Conexion } from '../../shared/db.ts';
+import type { Conexion, Contexto } from '../../shared/db.ts';
 import { ErrorApp } from '../../shared/errores.ts';
-import { buscarSesion, DIAS_MAXIMOS, type SesionActiva } from './sesiones.ts';
+import {
+  abrirSesion,
+  buscarSesion,
+  cerrarSesion,
+  DIAS_MAXIMOS,
+  type SesionActiva,
+} from './sesiones.ts';
 
 /** Quién puede usar una ruta: cualquiera, quien ingresó, o quien tenga un permiso en su barbería. */
 export type Acceso = 'publico' | 'sesion' | Permiso;
@@ -65,8 +71,26 @@ export function exigirSesion({ sesion }: FastifyRequest): SesionActiva {
   return sesion;
 }
 
-export function ponerCookie(respuesta: FastifyReply, token: string) {
+/** Sesión de una ruta con permiso: la guardia ya comprobó que hay barbería activa. */
+export function exigirBarberia(peticion: FastifyRequest): Contexto {
+  const { barberiaId, usuarioId } = exigirSesion(peticion);
+  if (!barberiaId) throw new Error('La ruta usa la barbería, pero no exige un permiso');
+  return { barberiaId, usuarioId };
+}
+
+/** Abre una sesión nueva y cierra la que tuviera ese navegador. */
+export async function iniciarSesion(
+  db: Conexion,
+  peticion: FastifyRequest,
+  respuesta: FastifyReply,
+  usuarioId: string,
+  barberiaId?: string,
+) {
   const { nombreCookie } = respuesta.server;
+  const anterior = peticion.cookies[nombreCookie];
+  if (anterior) await cerrarSesion(db, anterior);
+  const origen = { ip: peticion.ip, agente: peticion.headers['user-agent'] };
+  const token = await abrirSesion(db, usuarioId, origen, barberiaId);
   respuesta.setCookie(nombreCookie, token, {
     path: '/',
     httpOnly: true,

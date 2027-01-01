@@ -16,8 +16,8 @@ import {
   enviarEnlaceContrasena,
   restablecerContrasena,
 } from './cuentas.ts';
-import { exigirSesion, ponerCookie, quitarCookie } from './guardia.ts';
-import { abrirSesion, cerrarSesion, cerrarSesiones, elegirBarberia } from './sesiones.ts';
+import { exigirSesion, iniciarSesion, quitarCookie } from './guardia.ts';
+import { cerrarSesion, cerrarSesiones, elegirBarberia } from './sesiones.ts';
 
 export function rutasAcceso(
   app: FastifyInstance,
@@ -35,10 +35,7 @@ export function rutasAcceso(
   app.post('/sesion', publico, async (peticion, respuesta) => {
     const datos = validar(esquemaIngresar, peticion.body);
     const usuarioId = await comprobarIngreso(db, datos, peticion.ip);
-    const anterior = peticion.cookies[app.nombreCookie];
-    if (anterior) await cerrarSesion(db, anterior);
-    const agente = peticion.headers['user-agent'];
-    ponerCookie(respuesta, await abrirSesion(db, usuarioId, { ip: peticion.ip, agente }));
+    await iniciarSesion(db, peticion, respuesta, usuarioId);
     return respuesta.code(204).send();
   });
 

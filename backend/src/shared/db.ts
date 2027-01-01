@@ -7,7 +7,8 @@ export type Tx = Transaction<DB>;
 
 export interface Contexto {
   barberiaId: string;
-  usuarioId: string;
+  /** null: actúa el equipo de la plataforma, desde un comando. */
+  usuarioId: string | null;
 }
 
 export function crearConexion(url: string): Conexion {
@@ -28,7 +29,7 @@ export function enBarberia<T>(
   return db.transaction().execute(async (tx) => {
     await sql`set local role app_barberia`.execute(tx);
     await sql`select set_config('app.barberia_id', ${barberiaId}, true),
-                     set_config('app.usuario_id', ${usuarioId}, true)`.execute(tx);
+                     set_config('app.usuario_id', ${usuarioId ?? ''}, true)`.execute(tx);
     return accion(tx);
   });
 }
@@ -39,4 +40,15 @@ export function enAcceso<T>(db: Conexion, accion: (tx: Tx) => Promise<T>): Promi
     await sql`set local role app_auth`.execute(tx);
     return accion(tx);
   });
+}
+
+/**
+ * Un paso de acceso dentro de una transacción de enBarberia. Solo para aceptar una invitación:
+ * la cuenta y su entrada a la barbería se crean juntas o no se crean.
+ */
+export async function pasoDeAcceso<T>(tx: Tx, accion: () => Promise<T>): Promise<T> {
+  await sql`set local role app_auth`.execute(tx);
+  const resultado = await accion();
+  await sql`set local role app_barberia`.execute(tx);
+  return resultado;
 }

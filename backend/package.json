@@ -9,6 +9,8 @@
     "start:e2e": "node --env-file-if-exists=../.env scripts/servidor-e2e.ts",
     "db:migrar": "node --env-file-if-exists=../.env scripts/migrar.ts",
     "db:ejemplo": "node --env-file-if-exists=../.env scripts/crear-ejemplo.ts",
+    "barberia:crear": "node --env-file-if-exists=../.env scripts/barberia-crear.ts",
+    "barberia:reenviar": "node --env-file-if-exists=../.env scripts/barberia-reenviar.ts",
     "db:tipos": "node --env-file-if-exists=../.env scripts/generar-tipos.ts",
     "tipos": "tsc",
     "test": "vitest run"

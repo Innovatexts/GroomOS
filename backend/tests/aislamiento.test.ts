@@ -38,6 +38,17 @@ beforeAll(async () => {
         fin: '2027-01-13T00:00-05:00',
       })
       .execute();
+    await tx
+      .insertInto('invitaciones')
+      .values({
+        barberia_id,
+        personal_id: b.barbero,
+        correo: 'barbero@ejemplo.co',
+        roles: ['barbero'],
+        token_hash: Buffer.from(b.id),
+        expira_en: '2027-01-20T00:00-05:00',
+      })
+      .execute();
     const aviso = await tx
       .insertInto('avisos_privacidad')
       .values({ barberia_id, version: 1, texto: 'Aviso' })

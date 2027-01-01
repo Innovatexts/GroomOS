@@ -42,6 +42,7 @@ export function abrirSesion(
   db: Conexion,
   usuarioId: string,
   origen: { ip: string; agente: string | undefined },
+  barberiaId?: string,
 ): Promise<string> {
   const { token, hash } = crearToken();
   return enAcceso(db, async (tx) => {
@@ -50,7 +51,7 @@ export function abrirSesion(
       .insertInto('sesiones')
       .values({
         usuario_id: usuarioId,
-        barberia_id: barberias.length === 1 ? barberias[0]!.id : null,
+        barberia_id: barberiaId ?? (barberias.length === 1 ? barberias[0]!.id : null),
         token_hash: hash,
         ip: origen.ip,
         agente: origen.agente?.slice(0, 300),

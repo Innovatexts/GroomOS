@@ -8,6 +8,8 @@ import Fastify, {
 import { sql } from 'kysely';
 import { registrarGuardia } from './modules/auth/guardia.ts';
 import { rutasAcceso } from './modules/auth/rutas.ts';
+import { rutasBarberia } from './modules/barberia/rutas.ts';
+import { rutasInvitaciones } from './modules/invitaciones/rutas.ts';
 import type { EnviarCorreo } from './shared/correo.ts';
 import type { Conexion } from './shared/db.ts';
 import { ErrorApp } from './shared/errores.ts';
@@ -54,6 +56,8 @@ export async function crearApp(
     }
   });
   rutasAcceso(app, dependencias);
+  rutasInvitaciones(app, dependencias);
+  rutasBarberia(app, dependencias);
 
   return app;
 }

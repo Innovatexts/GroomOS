@@ -1,9 +1,10 @@
+import { puede } from '@barberia/shared';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { exigirSesion } from '@/lib/sesion';
 
 export default async function DisenoPrivado({ children }: { children: ReactNode }) {
-  const { barberia, barberias } = await exigirSesion();
+  const { barberia, barberias, roles } = await exigirSesion();
   return (
     <>
       <header className="cabecera">
@@ -14,6 +15,7 @@ export default async function DisenoPrivado({ children }: { children: ReactNode 
               Cambiar
             </Link>
           )}
+          {puede(roles, 'barberia.editar') && <Link href="/barberia">Barbería</Link>}
           <Link href="/mi-cuenta">Mi cuenta</Link>
         </nav>
       </header>

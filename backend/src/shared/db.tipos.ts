@@ -173,6 +173,20 @@ export interface IntentosAcceso {
   ip: string;
 }
 
+export interface Invitaciones {
+  aceptada_en: Timestamp | null;
+  anulada_en: Timestamp | null;
+  barberia_id: string;
+  correo: string;
+  creado_en: Generated<Timestamp>;
+  creado_por: Generated<string | null>;
+  expira_en: Timestamp;
+  id: Generated<string>;
+  personal_id: string;
+  roles: string[];
+  token_hash: Buffer;
+}
+
 export interface MediosPago {
   activo: Generated<boolean>;
   actualizado_en: Generated<Timestamp>;
@@ -334,6 +348,7 @@ export interface DB {
   disponibilidad: Disponibilidad;
   fila_virtual: FilaVirtual;
   intentos_acceso: IntentosAcceso;
+  invitaciones: Invitaciones;
   medios_pago: MediosPago;
   movimientos_caja: MovimientosCaja;
   personal: Personal;

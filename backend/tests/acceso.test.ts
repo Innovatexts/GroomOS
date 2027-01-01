@@ -1,7 +1,7 @@
 import { sql } from 'kysely';
 import { expect, test, vi } from 'vitest';
 import { hashToken } from '../src/modules/auth/secretos.ts';
-import { APP_URL, CLAVE, ipNueva, iniciar, sembrarPersona } from './app.ts';
+import { APP_URL, CLAVE, codigoDelCorreo, ipNueva, iniciar, sembrarPersona } from './app.ts';
 import { admin } from './datos.ts';
 
 const NUEVA = 'otra clave distinta';
@@ -221,7 +221,7 @@ test('recuperar la contraseña: el enlace sirve una vez y cierra las sesiones', 
   expect((await pedir()).statusCode).toBe(202);
   await vi.waitFor(() => expect(correos).toHaveLength(2));
   expect(correos[0]!.para).toBe(correo);
-  const [token, segundo] = correos.map(({ texto }) => /#([\w-]+)$/m.exec(texto)![1]!);
+  const [token, segundo] = correos.map(codigoDelCorreo);
   expect(correos[0]!.texto).toContain(`${APP_URL}/nueva-contrasena#${token}`);
   const { rows } = await sql`select 1 from tokens_usuario t
     where usuario_id = ${id} and strpos(t::text, ${token}) > 0`.execute(admin);
@@ -261,7 +261,7 @@ test('un enlace vence en una hora', async () => {
     .set({ expira_en: enMinutos(-1) })
     .where('usuario_id', '=', id)
     .execute();
-  const token = correos[0]!.texto.split('#')[1]!.split('\n')[0]!;
+  const token = codigoDelCorreo(correos[0]!);
   const respuesta = await persona.pedir('POST', '/contrasena/restablecer', {
     token,
     contrasena: NUEVA,

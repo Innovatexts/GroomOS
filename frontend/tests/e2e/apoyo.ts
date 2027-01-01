@@ -1,6 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+import { randomUUID } from 'node:crypto';
 import { CLAVE_EJEMPLO } from '../../../backend/scripts/ejemplo.ts';
+import { urlsDe } from '../../../backend/scripts/migraciones.ts';
+import { crearBarberia } from '../../../backend/src/modules/barberia/registro.ts';
+import { crearConexion } from '../../../backend/src/shared/db.ts';
 
 const BUZON = 'http://localhost:8025/api/v1';
 
@@ -45,4 +49,20 @@ export async function revisarPantalla(page: Page) {
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(sobra).toBe(0);
+}
+
+/** Registra una barbería como lo hace el equipo y devuelve el enlace de la invitación. */
+export async function registrarBarberia(nombre: string, correo = `${randomUUID()}@ejemplo.test`) {
+  const db = crearConexion(urlsDe('barberia_e2e').dueno);
+  let enlace = '';
+  await crearBarberia(
+    db,
+    {
+      appUrl: test.info().project.use.baseURL!,
+      enviarCorreo: ({ texto }) => Promise.resolve(void (enlace = /http\S+/.exec(texto)![0])),
+    },
+    { nombre, slug: randomUUID(), ciudad: 'Medellín', dueno: 'Camila', correo },
+  );
+  await db.destroy();
+  return { correo, enlace };
 }

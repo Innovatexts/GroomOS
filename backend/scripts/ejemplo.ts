@@ -23,7 +23,7 @@ export async function sembrarEjemplo(urlDueno: string, dominio: string): Promise
   try {
     const contrasena_hash = await cifrarContrasena(CLAVE_EJEMPLO);
     return await db.transaction().execute(async (tx) => {
-      const barberias = new Map<string, string>();
+      const barberias = new Map<string, { id: string; sede: string }>();
       for (const [clave, nombre] of [
         ['centro', 'Barbería La Novena'],
         ['norte', 'Barbería El Poste'],
@@ -34,7 +34,20 @@ export async function sembrarEjemplo(urlDueno: string, dominio: string): Promise
           .onConflict((c) => c.column('slug').doUpdateSet({ nombre }))
           .returning('id')
           .executeTakeFirstOrThrow();
-        barberias.set(clave, id);
+        // Las fichas apuntan a una sede. Si ya existe, se usa esa.
+        const existente = await tx
+          .selectFrom('sedes')
+          .select('id')
+          .where('barberia_id', '=', id)
+          .executeTakeFirst();
+        const sede =
+          existente ??
+          (await tx
+            .insertInto('sedes')
+            .values({ barberia_id: id, nombre: 'Principal' })
+            .returning('id')
+            .executeTakeFirstOrThrow());
+        barberias.set(clave, { id, sede: sede.id });
       }
       const correos: string[] = [];
       for (const { cuenta, nombre, roles } of CUENTAS) {
@@ -46,10 +59,17 @@ export async function sembrarEjemplo(urlDueno: string, dominio: string): Promise
           .returning('id')
           .executeTakeFirstOrThrow();
         for (const [clave, lista] of Object.entries<readonly Rol[]>(roles)) {
+          const { id: barberia_id, sede: sede_id } = barberias.get(clave)!;
+          const atiende = lista.includes('barbero');
+          await tx
+            .insertInto('personal')
+            .values({ barberia_id, sede_id, usuario_id, nombre, atiende })
+            .onConflict((c) => c.doNothing())
+            .execute();
           for (const rol of lista) {
             await tx
               .insertInto('roles_usuario')
-              .values({ barberia_id: barberias.get(clave)!, usuario_id, rol })
+              .values({ barberia_id, usuario_id, rol })
               .onConflict((c) => c.doNothing())
               .execute();
           }

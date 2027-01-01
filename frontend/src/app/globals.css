@@ -105,7 +105,8 @@ a {
   min-height: 2.75rem;
 }
 
-.cabecera + .angosto {
+/* "~" y no "+": al navegar, Next.js puede poner algo entre los dos. */
+.cabecera ~ .angosto {
   padding-top: 2rem;
 }
 

@@ -19,6 +19,8 @@
     "db:migrar": "npm run db:migrar -w backend",
     "db:ejemplo": "npm run db:ejemplo -w backend",
     "db:tipos": "npm run db:tipos -w backend --",
+    "barberia:crear": "npm run barberia:crear -w backend",
+    "barberia:reenviar": "npm run barberia:reenviar -w backend",
     "lint": "eslint .",
     "formato": "prettier --write .",
     "formato:revisar": "prettier --check .",

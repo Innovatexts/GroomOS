@@ -69,7 +69,7 @@ El navegador los llama con `/api` delante. Todos validan la entrada con Zod.
 | `POST /personal/:id/invitacion` | Invitar o reenviar | Dueño |
 | `DELETE /personal/:id/invitacion` | Anular la invitación | Dueño |
 
-Comando interno: `npm run barberia:crear`.
+Comando interno: `npm run barberia:crear`. Y `npm run barberia:reenviar`, para cuando la invitación del dueño venza o su correo quede mal escrito.
 
 Un registro de otra barbería responde "no encontrado", igual que uno que no existe.
 
